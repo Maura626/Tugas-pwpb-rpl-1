@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kopi Sakairana Cinta</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;700&display=swap" rel="stylesheet">
+
+  <!-- Feather Icons -->
+  <script src="https://unpkg.com/feather-icons"></script>
+
+  <style>
+    :root {
+      --primary: #b6895b;
+      --bg: #010101;
+    }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: "Poppins", sans-serif;
+      background-color: var(--bg);
+      color: #fff;
+    }
+    /* Navbar */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.4rem 7%;
+      background-color: rgba(1, 1, 1, 0.8);
+      border-bottom: 1px solid #513c28;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 9999;
+    }
+    .navbar .navbar-logo {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #fff;
+      font-style: italic;
+    }
+    .navbar .navbar-logo span {
+      color: var(--primary);
+    }
+    .navbar .navbar-nav a {
+      color: #fff;
+      display: inline-block;
+      font-size: 1.4rem;
+      margin: 0 1rem;
+    }
+    .navbar .navbar-nav a:hover {
+      color: var(--primary);
+    }
+    .navbar .navbar-extra a {
+      color: #fff;
+      margin: 0 0.5rem;
+    }
+    .navbar .navbar-extra a:hover {
+      color: var(--primary);
+    }
+    #hamburger-menu {
+      display: none;
+    }
+
+    /* Hero */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      background-image: url('https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=1400&q=80');
+      background-size: cover;
+      background-position: center;
+      position: relative;
+      text-align: center;
+      padding: 0 7%;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      top: 0; left: 0;
+      background: rgba(0, 0, 0, 0.5);
+    }
+    .hero .content {
+      position: relative;
+      z-index: 1;
+    }
+    .hero .content h1 {
+      font-size: 3rem;
+    }
+    .hero .content span {
+      color: var(--primary);
+    }
+    .cta {
+      display: inline-block;
+      padding: 1rem 2rem;
+      background: var(--primary);
+      color: #fff;
+      margin-top: 1rem;
+      border-radius: 0.5rem;
+    }
+
+    /* Dynamic Header */
+    #dynamic-header {
+      display: none;
+      text-align: center;
+      padding: 2rem 7%;
+      background: #222;
+      animation: fadeIn 0.5s ease;
+    }
+    #dynamic-header h2 {
+      font-size: 2.2rem;
+      margin-bottom: 0.5rem;
+    }
+    #dynamic-header p {
+      color: #ccc;
+    }
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(-10px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
+    /* Section */
+    section {
+      padding: 6rem 7% 2rem;
+    }
+    section h2 {
+      text-align: center;
+      margin-bottom: 2rem;
+      font-size: 2.5rem;
+    }
+    .menu-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+    }
+    .menu-item {
+      background: #222;
+      border-radius: 0.5rem;
+      overflow: hidden;
+      text-align: center;
+    }
+    .menu-item img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+    .menu-item h3 {
+      margin: 0.5rem 0;
+    }
+    .menu-item p {
+      margin-bottom: 1rem;
+      color: var(--primary);
+    }
+
+    /* Footer */
+    footer {
+      background: #111;
+      text-align: center;
+      padding: 2rem 0;
+      font-size: 0.9rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      #hamburger-menu {
+        display: inline-block;
+      }
+      .navbar .navbar-nav {
+        position: absolute;
+        top: 100%;
+        right: -100%;
+        background-color: #fff;
+        width: 20rem;
+        height: 100vh;
+        transition: 0.3s;
+      }
+      .navbar .navbar-nav a {
+        color: var(--bg);
+        display: block;
+        margin: 1.5rem;
+      }
+      .navbar .navbar-nav.active {
+        right: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <a href="#" class="navbar-logo">Sakairana<span>Cinta</span>.</a>
+    <div class="navbar-nav">
+      <a href="#home">Home</a>
+      <a href="#about">Tentang Kami</a>
+      <a href="#menu-kopi">Menu Kopi</a>
+      <a href="#menu-makanan">Menu Makanan</a>
+      <a href="#contact">Kontak</a>
+    </div>
+    <div class="navbar-extra">
+      <a href="#"><i data-feather="search"></i></a>
+      <a href="#"><i data-feather="shopping-cart"></i></a>
+      <a href="#" id="hamburger-menu"><i data-feather="menu"></i></a>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero" id="home">
+    <main class="content">
+      <h1>Mari nikmati Secangkir <span>Kopi</span></h1>
+      <p>Temukan cita rasa terbaik yang menghangatkan hati.</p>
+      <a href="#menu-kopi" class="cta">Beli Sekarang</a>
+    </main>
+  </section>
+
+  <!-- Dynamic Header -->
+  <section id="dynamic-header">
+    <h2 id="header-title"></h2>
+    <p id="header-desc"></p>
+  </section>
+
+  <!-- Tentang Kami -->
+  <section id="about">
+    <h2>Tentang Kami</h2>
+    <p style="text-align:center;max-width:700px;margin:auto;">
+      Kami adalah kedai kopi yang mengutamakan rasa dan kualitas. Menggunakan biji kopi pilihan, kami meracik minuman yang membuat Anda jatuh cinta pada setiap tegukan.
+    </p>
+  </section>
+
+  <!-- Menu Kopi -->
+  <section id="menu-kopi">
+    <div class="menu-container">
+      <div class="menu-item"><img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93" alt=""><h3>Espresso</h3><p>Rp 20.000</p></div>
+      <div class="menu-item"><img src="https://images.unsplash.com/photo-1511920170033-f8396924c348" alt=""><h3>Cappuccino</h3><p>Rp 25.000</p></div>
+      <div class="menu-item"><img src="https://images.unsplash.com/photo-1512568400610-62da28bc8a13" alt=""><h3>Latte</h3><p>Rp 27.000</p></div>
+      <div class="menu-item"><img src="https://images.unsplash.com/photo-1459755486867-b55449bb39ff" alt=""><h3>Americano</h3><p>Rp 22.000</p></div>
+      <div class="menu-item"><img src="https://unsplash.com/id/foto/mug-keramik-putih-dengan-cairan-coklat-Y4mGhzFRU-Y" alt=""><h3>Mocha</h3><p>Rp 28.000</p></div>
+      <div class="menu-item"><img src="https://images.unsplash.com/photo-1536520002442-39764a41e067" alt=""><h3>Macchiato</h3><p>Rp 26.000</p></div>
+    </div>
+  </section>
+
+  <!-- Menu Makanan -->
+  <section id="menu-makanan">
+    <div class="menu-container">
+      <div class="menu-item"><img src="https://images.unsplash.com/photo-1605478263651-21c3d7e6a97a" alt=""><h3>Croissant</h3><p>Rp 15.000</p></div>
+      <div class="menu-item"><img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836" alt=""><h3>Sandwich</h3><p>Rp 20.000</p></div>
+      <div class="menu-item"><img src="https://images.unsplash.com/photo-1605478573652-38fe43b4374e" alt=""><h3>Donut</h3><p>Rp 12.000</p></div>
+      <div class="menu-item"><img src="https://images.unsplash.com/photo-1627308595229-7830a5c91f9f" alt=""><h3>Cheesecake</h3><p>Rp 25.000</p></div>
+      <div class="menu-item"><img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c" alt=""><h3>Pasta</h3><p>Rp 30.000</p></div>
+      <div class="menu-item"><img src="https://images.unsplash.com/photo-1586190848861-99aa4a171e90" alt=""><h3>hamburger</h3><p>Rp 35.000</p></div>
+    </div>
+  </section>
+
+  <!-- Kontak -->
+  <section id="contact">
+    <p style="text-align:center;">Email: info@kopisakairana.com | Telp: 0812-3456-7890</p>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 Kopi Sakairana Cinta. All Rights Reserved.</p>
+  </footer>
+
+  <!-- Script -->
+  <script>
+    feather.replace();
+
+    const navbarNav = document.querySelector('.navbar-nav');
+    document.querySelector('#hamburger-menu').onclick = () => {
+      navbarNav.classList.toggle('active');
+    };
+    document.addEventListener('click', function(e) {
+      if (!document.querySelector('#hamburger-menu').contains(e.target) && !navbarNav.contains(e.target)) {
+        navbarNav.classList.remove('active');
+      }
+    });
+
+    // Dynamic Header
+    const dynamicHeader = document.getElementById('dynamic-header');
+    const headerTitle = document.getElementById('header-title');
+    const headerDesc = document.getElementById('header-desc');
+
+    const headerData = {
+      "menu-kopi": {
+        title: "Menu Kopi",
+        desc: "Nikmati berbagai pilihan kopi terbaik kami."
+      },
+      "menu-makanan": {
+        title: "Menu Makanan",
+        desc: "Lengkapi pengalaman ngopi dengan makanan lezat."
+      },
+      "contact": {
+        title: "Kontak",
+        desc: "Hubungi kami untuk informasi lebih lanjut."
+      }
+    };
+
+    document.querySelectorAll('.navbar-nav a').forEach(link => {
+      link.addEventListener('click', function(e) {
+        const targetId = this.getAttribute('href').replace('#', '');
+        if (headerData[targetId]) {
+          e.preventDefault();
+          headerTitle.textContent = headerData[targetId].title;
+          headerDesc.textContent = headerData[targetId].desc;
+          dynamicHeader.style.display = 'block';
+          document.getElementById(targetId).scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
